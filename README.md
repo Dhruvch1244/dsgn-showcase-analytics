@@ -1,5 +1,9 @@
 # Halyard — a dsgn showcase
 
+**Live:** [design.dhruvchoudhary.com/design-analytics](https://design.dhruvchoudhary.com/design-analytics)
+— the same build, embedded in the main dsgn site once its dsgn-doctor-clean
+components were ready for a real page, not just this repo's own deploy.
+
 Halyard is a **fictional** product-analytics workspace. It exists to answer one
 question honestly: what do you actually get, in a fresh project, from
 [`@dhruvchoudhary/dsgn`](https://design.dhruvchoudhary.com)?
