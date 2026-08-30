@@ -1,26 +1,263 @@
 @import "tailwindcss";
 
+/*
+ * Halyard's token system, in the dsgn "corporate" voice.
+ *
+ * The structure is deliberately the same two-layer indirection the dsgn
+ * registry documents (raw value -> semantic alias -> @theme inline token),
+ * because every installed component in components/dsgn/ is written against
+ * the *semantic* names (bg-card, text-muted-foreground, border-border). That
+ * means a rebrand is an edit to the raw values below and nothing else — no
+ * component source is ever touched. Adding a new variable name at the
+ * @theme layer would break that promise, so this file only ever repoints
+ * existing names.
+ *
+ * Voice rules applied here, from skills/dsgn/agents/corporate.md:
+ *   - neutral near-white / near-black, no warmth or color tint
+ *   - exactly one accent, desaturated, used sparingly
+ *   - 1px neutral borders do the separation work; shadows only for true
+ *     elevation (dropdown, dialog, sheet, toast)
+ *   - --radius-scale pulled toward sharp (0.6)
+ *   - motion under 250ms, ease-out, never bounce
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- raw values: light (default) --- */
+  --void: #fafafa;
+  --surface: #ffffff;
+  --ink: #111113;
+  --ink-soft: #5a5a5f;
+  --ink-faint: #8a8a8f;
+  --rule: #e4e4e7;
+
+  /* The one accent. Desaturated blue, darkened for AA on a white surface
+     (5.8:1 as text on --surface, and as the label color on an accent fill). */
+  --blue: #2f5ecb;
+  --accent-ink: #ffffff;
+
+  --danger: #b3261e;
+  --danger-ink: #ffffff;
+
+  /* Elevation tint. Kept as its own raw value so the dark theme can swap to
+     a heavier black without re-declaring the three recipes below. */
+  --elev-tint: 0 0 0;
+  --elev-xs: 0 1px 1px rgb(var(--elev-tint) / 0.03);
+  --elev-sm: 0 1px 2px rgb(var(--elev-tint) / 0.05);
+  --elev-md:
+    0 2px 4px -1px rgb(var(--elev-tint) / 0.05), 0 4px 12px -4px rgb(var(--elev-tint) / 0.07);
+  --elev-lg:
+    0 4px 10px -3px rgb(var(--elev-tint) / 0.07), 0 16px 36px -12px rgb(var(--elev-tint) / 0.13);
+
+  /* --- semantic aliases: the names components actually read --- */
+  --background: var(--void);
+  --foreground: var(--ink);
+
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+
+  --primary: var(--ink);
+  --primary-foreground: var(--surface);
+
+  --secondary: #f4f4f5;
+  --secondary-foreground: var(--ink);
+
+  --accent: var(--blue);
+  --accent-foreground: var(--accent-ink);
+
+  --muted: #f4f4f5;
+  --muted-foreground: var(--ink-soft);
+
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-ink);
+
+  --border: var(--rule);
+  /* Full-strength accent, not a translucent tint: the corporate voice's
+     near-white background gives a 55%-alpha ring almost nothing to sit
+     against, and the voice's own accessibility note calls for focus states
+     that stay clearly visible on both near-white and near-black. */
+  --ring: var(--accent);
+
+  /* Sharp end of the radius scale. One knob; every --radius-* below
+     multiplies it, so "sharper" is a single-number change. */
+  --radius-scale: 0.6;
 }
 
+[data-theme="dark"] {
+  --void: #0a0a0b;
+  --surface: #111113;
+  --ink: #f5f5f5;
+  --ink-soft: #a0a0a5;
+  --ink-faint: #6b6b70;
+  --rule: #232326;
+
+  /* Lightened, not just re-used: the light-mode accent at 5.8:1 on white
+     drops to ~2.4:1 on near-black. Swapping the background without also
+     moving the accent's lightness is the exact mistake the dsgn token doc
+     calls out. */
+  --blue: #7aa2f7;
+  --accent-ink: #0a0a0b;
+
+  --danger: #d13438;
+  --danger-ink: #ffffff;
+
+  --secondary: #1a1a1d;
+  --muted: #17171a;
+
+  --elev-tint: 0 0 0;
+  --elev-xs: 0 1px 1px rgb(var(--elev-tint) / 0.3);
+  --elev-sm: 0 1px 2px rgb(var(--elev-tint) / 0.4);
+  --elev-md:
+    0 2px 4px -1px rgb(var(--elev-tint) / 0.4), 0 4px 12px -4px rgb(var(--elev-tint) / 0.5);
+  --elev-lg:
+    0 4px 10px -3px rgb(var(--elev-tint) / 0.45), 0 16px 36px -12px rgb(var(--elev-tint) / 0.7);
+}
+
+/*
+ * `inline` matters here, and is not cosmetic. It makes each utility emit a
+ * var() reference rather than baking the value in at build time, which is
+ * what lets [data-theme="dark"] above re-point everything at runtime with no
+ * second copy of the utility set. The non-inline form would compile the
+ * light values into the utilities and the dark theme would silently do
+ * nothing.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-ink-faint: var(--ink-faint);
+
+  --radius-sm: calc(0.25rem * var(--radius-scale));
+  --radius-md: calc(0.5rem * var(--radius-scale));
+  --radius-lg: calc(0.75rem * var(--radius-scale));
+  --radius-xl: calc(1rem * var(--radius-scale));
+  --radius-2xl: calc(1.25rem * var(--radius-scale));
+  --radius-3xl: calc(1.5rem * var(--radius-scale));
+
+  --shadow-xs: var(--elev-xs);
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+  --shadow-xl: var(--elev-lg);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Same token name the registry's components already reference (breadcrumb
+     uses `ease-fluid`), retuned for this voice: a decisive ease-out with no
+     overshoot. Renaming it would orphan those components. */
+  --ease-fluid: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * These belong in @layer base, not at the top level. Tailwind v4 emits its
+ * utilities inside @layer utilities, and *unlayered* CSS beats every layered
+ * rule regardless of specificity — a bare `* { border-color }` here would
+ * silently defeat `border-transparent` and `border-accent` on the installed
+ * components. The layer is load-bearing.
+ */
+@layer base {
+  /* v4 dropped v3's `border-color: theme(borderColor.DEFAULT)` preflight and
+     defaults borders to currentColor, so a component that writes plain
+     `border` (toast does) would otherwise draw an ink-colored box. */
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Tabular figures everywhere a number is compared against another number.
+   Proportional digits make a column of metrics visibly ragged. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/*
+ * One reveal primitive, one reduced-motion switch. Cards opt in with
+ * `data-reveal` and an optional `--reveal-index` for a short cascade.
+ * transform + opacity only — nothing here can trigger layout.
+ */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[data-reveal] {
+  animation: reveal-in 220ms var(--ease-fluid) both;
+  animation-delay: calc(var(--reveal-index, 0) * 40ms);
+}
+
+@keyframes wipe-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+[data-wipe] {
+  transform-origin: left center;
+  animation: wipe-in 240ms var(--ease-fluid) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal],
+  [data-wipe] {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

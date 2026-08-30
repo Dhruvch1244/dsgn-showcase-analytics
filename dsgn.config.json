@@ -1,0 +1,136 @@
+{
+  "$schema": "https://design.dhruvchoudhary.com/schema/config.json",
+  "componentsDir": "components/dsgn",
+  "utilsDir": "lib",
+  "alias": "@",
+  "installed": {
+    "lib/utils.ts": {
+      "item": "utils",
+      "hash": "sha256:3d4aea869f939c39d35f17b0ebc6b393f88b76c1608ef9d953d51a62aee32f50"
+    },
+    "components/dsgn/button.tsx": {
+      "item": "button",
+      "hash": "sha256:65d104acd05da6441e8c7529e72f455c65e4e0bb753e29ed038b3bf372fff6de"
+    },
+    "components/dsgn/card.tsx": {
+      "item": "card",
+      "hash": "sha256:e077c489ecea47738ee8dad52b0422bf35ba278d926ec18fc8a194901a491377"
+    },
+    "components/dsgn/badge.tsx": {
+      "item": "badge",
+      "hash": "sha256:5942d808fc0045ea2461cb700c105bbe3032707de6a7239cff84aff69ee06e01"
+    },
+    "components/dsgn/input.tsx": {
+      "item": "input",
+      "hash": "sha256:581bb51417e6a57679e592019cc00bdda638fc7c4ac3e776eb288b54fb6b7061"
+    },
+    "components/dsgn/separator.tsx": {
+      "item": "separator",
+      "hash": "sha256:39059f1bd215c92d6410f42cc8b9424b0759f3586c48c0d131b278dac6bd875b"
+    },
+    "components/dsgn/tabs.tsx": {
+      "item": "tabs",
+      "hash": "sha256:371c579b6732dbe047b54d26235898919486e5f11f7644a67c53fe791ab0c338"
+    },
+    "components/dsgn/table.tsx": {
+      "item": "table",
+      "hash": "sha256:a690744d085944884dcdd82b8f6c0a295fc39c08f8c4a8c44a8919ee34b0617c"
+    },
+    "components/dsgn/tooltip.tsx": {
+      "item": "tooltip",
+      "hash": "sha256:e29e8418d02ee4dca8f41c80523b107eee5ebeb58dca1a7c12b2de936fc722e1"
+    },
+    "components/dsgn/dropdown-menu.tsx": {
+      "item": "dropdown-menu",
+      "hash": "sha256:bddc8529b480a1a7e2e2301efc8c69661cea2b4f2edb0f71d04fc43aef17667d"
+    },
+    "components/dsgn/sheet.tsx": {
+      "item": "sheet",
+      "hash": "sha256:23fc1a7e9f7e1ebaf8bb7870be775b7a2e34b392ef9419d2e40ea188a17fc278"
+    },
+    "components/dsgn/select.tsx": {
+      "item": "select",
+      "hash": "sha256:ec29db0e672e16a1e161b8675671476f228ab11bb5297fef5831ec41896cb3c9"
+    },
+    "components/dsgn/popover.tsx": {
+      "item": "popover",
+      "hash": "sha256:a98a4d65de399c96b68b729a6841323cfdd1c89c631cac27dbaf8a95f542cc18"
+    },
+    "components/dsgn/command.tsx": {
+      "item": "command",
+      "hash": "sha256:237059f3de774cbc438cb9c3b5a99cf23a8143415f387ad39c1227a007406eec"
+    },
+    "components/dsgn/combobox.tsx": {
+      "item": "combobox",
+      "hash": "sha256:341664694b17c550fb82e8abf18ee389b375d128c0a85317efbb5f7c44267d5c"
+    },
+    "components/dsgn/toast.tsx": {
+      "item": "toast",
+      "hash": "sha256:3b36d7cc2e43ca504f888c58781110f15f4922759cd5fb098a4cb18a2b3adf00"
+    },
+    "components/dsgn/use-toast.ts": {
+      "item": "toast",
+      "hash": "sha256:9b0232be1bd1f1deaf61ca3190ef0f11522427366278cd8d985ed45f54deaca0"
+    },
+    "components/dsgn/toaster.tsx": {
+      "item": "toast",
+      "hash": "sha256:f2453860bff261feb4b7ff4d65d7a91e609c524038fb9526c02ccfc8742c6d7c"
+    },
+    "components/dsgn/toggle-group.tsx": {
+      "item": "toggle-group",
+      "hash": "sha256:d109cfec8acb55203fbcb03d8ac1aca04c2c26ad5c58340fd58f3e78f10b4eea"
+    },
+    "components/dsgn/slider.tsx": {
+      "item": "slider",
+      "hash": "sha256:2f0e3165a0f96a88de113008d49550dc30743d6039ed47095de3f0ca1c988385"
+    },
+    "components/dsgn/progress.tsx": {
+      "item": "progress",
+      "hash": "sha256:2dddd32f32f140df23cf9a4491e1c52144758595366aaee3696266949c35c4c6"
+    },
+    "components/dsgn/avatar.tsx": {
+      "item": "avatar",
+      "hash": "sha256:abb0083e7f90b5570c4f3dc2b4f7bc2554455a46143f0ad95a5d55d6cd0b0139"
+    },
+    "components/dsgn/checkbox.tsx": {
+      "item": "checkbox",
+      "hash": "sha256:553975162e713ca14db9e04d2a944394c6042c55d2a7b1a6b27aad2f895653b4"
+    },
+    "components/dsgn/skeleton.tsx": {
+      "item": "skeleton",
+      "hash": "sha256:367a515069c977eeb94faf60764754096a5e355fff4b192a8f6c13880d847ae3"
+    },
+    "components/dsgn/scroll-area.tsx": {
+      "item": "scroll-area",
+      "hash": "sha256:c94ae5f8dd0af9c6117d14f0daac18f4027f43cad018656365140f75829d734b"
+    },
+    "components/dsgn/breadcrumb.tsx": {
+      "item": "breadcrumb",
+      "hash": "sha256:8cec4e43c6a1dbd832abc82a5185c6b59f3376dc4a51ea51731b11d6c3ce299e"
+    },
+    "components/dsgn/alert-dialog.tsx": {
+      "item": "alert-dialog",
+      "hash": "sha256:3628f775f0336dab7846975edca57eb97e2daa5b4e1b9fc31a0d31b378f31b60"
+    },
+    "components/dsgn/hover-card.tsx": {
+      "item": "hover-card",
+      "hash": "sha256:2d27db526abe405be2b1e1b86f0d64eaa337e8175d457c56b773c8a5ea506768"
+    },
+    "components/dsgn/empty-state.tsx": {
+      "item": "empty-state",
+      "hash": "sha256:210705bcb95c67dcd34692d79eb5ba14abb1f5943d13dc2a7ff41f6907da53f9"
+    },
+    "components/dsgn/switch.tsx": {
+      "item": "switch",
+      "hash": "sha256:e1bee933d9a6af06105b50ce6119e7d1c3e0cc566f96ae5be1085a5c5616913b"
+    },
+    "components/dsgn/dialog.tsx": {
+      "item": "dialog",
+      "hash": "sha256:9f3411da23dfe58d734cdecf650f89bfbc4361dddb47369b517afab4a4b37be7"
+    },
+    "components/dsgn/recipes/team-members.tsx": {
+      "item": "recipe-team-members",
+      "hash": "sha256:51b0d66edb9b0a0e70901a34f828757312bfe421d530719043ca423144a5ccb9"
+    }
+  }
+}
